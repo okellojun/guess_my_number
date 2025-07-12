@@ -1,0 +1,20 @@
+# Node modules (if any)
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Images (optional, if you want to ignore images)
+# *.png
+# *.jpg
+# *.jpeg
+# *.gif
+
+# IDE files
+.vscode/
