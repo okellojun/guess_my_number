@@ -18,3 +18,6 @@
 
 ## Author
 Okello Sam
+
+## Screenshot
+![Guess My Number Screenshot](project1.png)
