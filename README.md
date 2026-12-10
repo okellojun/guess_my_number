@@ -1,23 +1,33 @@
-# Guess My Number!
 
-## Description
-"Guess My Number!" is a simple interactive web game where the player tries to guess a secret number between 1 and 20. The game provides feedback on whether the guess is too high, too low, or correct. It also tracks the player's score and highscore, encouraging replayability.
+# Pig Game
+
+This is a simple JavaScript-based Pig Game. The game involves rolling dice and accumulating points, with the goal of reaching a winning score before the opponent.
+
+## Files
+
+- `index.html`: The main HTML file for the game interface.
+- `style.css`: The CSS file for styling the game.
+- `script.js`: The JavaScript file containing the game logic.
+- `dice-1.png` to `dice-6.png`: Images of dice faces used in the game.
+- `pig-game-flowchart.png`: Flowchart illustrating the game logic.
 
 ## How to Play
-1. Enter a number between 1 and 20 in the input box.
-2. Click the "Check!" button to submit your guess.
-3. The game will tell you if your guess is too high, too low, or correct.
-4. Your score decreases with each wrong guess.
-5. If you guess correctly, the background changes and your highscore is updated if your score is higher than the previous highscore.
-6. Click the "Again!" button to reset the game and play again.
 
-## Technologies Used
-- HTML
-- CSS (with Google Fonts)
-- JavaScript
+1. Open `index.html` in a web browser.
+2. Click the "Roll Dice" button to roll the dice.
+3. Accumulate points based on dice rolls.
+4. Hold your score to add it to your total.
+5. The first player to reach the winning score wins the game.
 
-## Author
-Okello Sam
+## Requirements
+
+- A modern web browser (Chrome, Firefox, Edge, Safari).
 
 ## Screenshot
-![Guess My Number Screenshot](project1.png)
+
+![Project Screenshot](project1.png)
+
+## License
+
+This project is open source and free to use.
+

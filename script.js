@@ -1,73 +1,108 @@
 'use strict';
-
 /**
  * @author Okello Sam
  */
 
-let secretNumber = Math.trunc(Math.random() * 20) + 1;
+alert("Game Rules: A player only wins if the score is greater or equal to 100. If a Player rolls 1, His current score resets to 0 and the next player plays");
+// Selecting Elements
+const player0El = document.querySelector('.player--0 ');
+const player1El = document.querySelector('.player--1 ');
+const score0El = document.getElementById('score--0');
+const score1El = document.getElementById('score--1');
+const current0El = document.getElementById('current--0');
+const current1El = document.getElementById('current--1');
+const diceEl = document.querySelector('.dice');
+const btnNew = document.querySelector('.btn--new');
+const btnRoll = document.querySelector('.btn--roll');
+const btnHold = document.querySelector('.btn--hold');
 
-let score = 20;
-let highscore = 0;
+let currentScore, playing, activePlayer, scores;
 
-const displayMessage = function (message) {
-    document.querySelector('.message').textContent = message;
+// starting conditions
+const Game = function () {
+    scores = [0, 0];
+    currentScore = 0;
+    activePlayer = 0;
+    playing = true;
+
+    score0El.textContent = 0;
+    score1El.textContent = 0;
+    current0El.textContent = 0;
+    current1El.textContent = 0;
+
+    diceEl.classList.add('hidden');
+    player0El.classList.remove('player--winner');
+    player1El.classList.remove('player--winner');
+    player0El.classList.add('player--active');
+    player1El.classList.remove('player--active');
+};
+Game();
+
+// Switch Player Function
+const switchPlayer = function () {
+    activePlayer = activePlayer === 0 ? 1 : 0;
+    currentScore = 0;
+    player0El.classList.toggle('player--active');
+    player1El.classList.toggle('player--active');
 }
-// Handling click events
-document.querySelector('.check').addEventListener('click', function () {
-    const guess = Number(document.querySelector('.guess').value);
-    console.log(guess, typeof guess);
-    // Implementing the game logic
 
-    // when there is no input
-    if (!guess) {
-        displayMessage('No Number');
-    }
-    //when the guess is right
-    else if (guess === secretNumber) {
+// Rolling dice functionality
 
-        displayMessage('correct Number!');
+btnRoll.addEventListener('click', function () {
+    if (playing) {
+        /**
+         * 1) Generate Random dice Role
+         * 2) Display dice
+         * 3) Check for rolled 1: if true,switch to next player
+         */
 
-        document.querySelector('.number').textContent = secretNumber;
+        // 1
+        const dice = Math.trunc(Math.random() * 6) + 1;
+        // 2
+        diceEl.classList.remove('hidden');
+        diceEl.src = `dice-${dice}.png`;
+        // 3
+        if (dice !== 1) {
+            // Add dice to current Score
+            currentScore += dice;
+            document.getElementById(`current--${activePlayer}`).textContent = currentScore;
 
-        document.querySelector('body').style.backgroundColor = '#60b347';
-
-        document.querySelector('.number').style.width = '30rem';
-
-        // Implementing Highscore logic
-        if (score > highscore) {
-            highscore = score;
-            document.querySelector('.highscore').textContent = highscore;
-        }
-    }
-    // when guess is wrong
-    else if (guess !== secretNumber) {
-        if (score > 1) {
-
-            displayMessage(guess > secretNumber ? '📈 Too high!' : '📉 Too Low');
-            score--;
-            document.querySelector('.score').textContent = score;
         } else {
-
-            displayMessage('💥 Busted!!! You lost!');
+            //    reset the scores to 0 when dice roll =1
+            document.getElementById(`current--${activePlayer}`).textContent = 0;
+            //    Switch to next player
+            switchPlayer();
         }
-
     }
-})
+});
 
-// Implement a game rest functionality, so that the player can make a new guess!
-document.querySelector('.again').addEventListener('click', function () {
-    score = 20;
-    secretNumber = Math.trunc(Math.random() * 20) + 1;
-
-    displayMessage('Start guessing....');
-
-    document.querySelector('.score').textContent = score;
-    document.querySelector('.number').textContent = '?';
-    document.querySelector('.guess').value = '';
+// Holding Current Score
+btnHold.addEventListener('click', function () {
+    if (playing) {
+        /**
+         * 1) Add current score to active players score
+         * 2) Check if active players score is >=100... if true => finish Game
+         * 3) else Switch palyer
+         */
 
 
-    document.querySelector('body').style.backgroundColor = '#222';
+        scores[activePlayer] += currentScore;
+        document.getElementById(`score--${activePlayer}`).textContent = scores[activePlayer];
 
-    document.querySelector('.number').style.width = '15rem';
-})
+        if (scores[activePlayer] >= 100) {
+            // finish game
+            alert(`Hurrayy.... Player ${activePlayer} wins!!!`);
+            playing = false;
+            diceEl.classList.add('hidden');
+            document.querySelector(`.player--${activePlayer}`).classList.add('player--winner');
+            document.querySelector(`.player--${activePlayer}`).classList.add('player--active');
+        } else {
+            // switch Player
+            switchPlayer();
+        }
+    }
+});
 
+// Resetting the Game
+
+btnNew.addEventListener('click', Game);
