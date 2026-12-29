@@ -1,7 +1,7 @@
 
-# Pig Game
+# Dice Game
 
-This is a simple JavaScript-based Pig Game. The game involves rolling dice and accumulating points, with the goal of reaching a winning score before the opponent.
+This is a simple JavaScript-based Dice Game. The game involves rolling dice and accumulating points, with the goal of reaching a winning score before the opponent.
 
 ## Files
 
